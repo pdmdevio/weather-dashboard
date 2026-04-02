@@ -36,6 +36,25 @@
   margin-top: 1rem;
 }
 
+.actionsRow {
+  margin-top: 0.85rem;
+}
+
+.favoriteButton {
+  border: none;
+  border-radius: 0.55rem;
+  background: #205188;
+  color: #fff;
+  padding: 0.6rem 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.favoriteButton:disabled {
+  background: #8ba4c4;
+  cursor: not-allowed;
+}
+
 .hint {
   margin: 0;
   color: #3e4d65;

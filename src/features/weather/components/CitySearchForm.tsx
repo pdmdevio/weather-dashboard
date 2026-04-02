@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 
 import styles from './CitySearchForm.module.css'
 
@@ -11,6 +11,10 @@ interface CitySearchFormProps {
 export function CitySearchForm({ defaultCity, onSubmit, isLoading }: CitySearchFormProps) {
   const [cityInput, setCityInput] = useState(defaultCity)
   const [validationMessage, setValidationMessage] = useState<string | null>(null)
+
+  useEffect(() => {
+    setCityInput(defaultCity)
+  }, [defaultCity])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
