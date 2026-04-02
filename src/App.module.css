@@ -66,6 +66,23 @@
   font-weight: 600;
 }
 
+.errorBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.retryButton {
+  border: 1px solid #b42318;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #b42318;
+  padding: 0.45rem 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 @media (max-width: 640px) {
   .panel {
     padding: 1rem;

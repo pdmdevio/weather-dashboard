@@ -7,6 +7,7 @@ import { useFavoritesStore } from './features/favorites/store/useFavoritesStore'
 import { CitySearchForm } from './features/weather/components/CitySearchForm'
 import { CurrentWeatherCard } from './features/weather/components/CurrentWeatherCard'
 import { ThreeDayForecast } from './features/weather/components/ThreeDayForecast'
+import { toUserFacingWeatherErrorMessage } from './features/weather/errors/toUserFacingWeatherErrorMessage'
 import { useWeatherSnapshotQuery, weatherQueryKeys } from './features/weather/query/useWeatherSnapshotQuery'
 
 export function App() {
@@ -63,9 +64,12 @@ export function App() {
           {hasAttemptedSearch && weatherQuery.isLoading && <p className={styles.hint}>Loading weather data...</p>}
 
           {hasAttemptedSearch && weatherQuery.isError && (
-            <p className={styles.error} role="alert">
-              {weatherQuery.error.message}
-            </p>
+            <div className={styles.errorBlock} role="alert">
+              <p className={styles.error}>{toUserFacingWeatherErrorMessage(weatherQuery.error)}</p>
+              <button type="button" className={styles.retryButton} onClick={() => void weatherQuery.refetch()}>
+                Retry
+              </button>
+            </div>
           )}
 
           {hasAttemptedSearch && !weatherQuery.isLoading && !weatherQuery.isError && !weatherQuery.data && (
