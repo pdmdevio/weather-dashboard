@@ -28,6 +28,22 @@ Accept a feature request and implement it end-to-end in a production-quality way
 5. Run verification after edits: lint and type-check/build.
 6. If blocked by missing requirements, ask concise clarifying questions.
 
+
+## Stack and Styling Standards
+1. Use TanStack Query for all data fetching and caching.
+2. Use Zustand for state management.
+3. Use date-fns for all date/time handling.
+4. Use CSS Modules for all component styling.
+5. Use Jest, @testing-library/react, and MSW for all tests and mocks (test code only in test-implementor phase).
+
+## Architecture Standards
+1. For this small-scale dashboard, use a layered component-based architecture.
+2. Keep data layer concerns in API clients, parsers, and TanStack Query hooks.
+3. Keep shared UI/app state concerns in Zustand stores.
+4. Keep presentation concerns in React components styled via CSS Modules.
+5. Avoid placing network/parsing logic directly in presentational components.
+6. Avoid over-engineered feature-based/micro-frontend style folder complexity.
+
 ## React + TypeScript Standards
 1. Use strict typing end-to-end; avoid any unless unavoidable.
 2. Keep domain types in dedicated files and avoid duplicate shape definitions.

@@ -16,6 +16,7 @@ Use for:
 Core behavior:
 - Implements full vertical slices
 - Applies React + TypeScript best practices
+- Uses a layered component-based architecture with clear separation of data, state, and presentation concerns
 - Verifies with lint and build/type-check in implementation phase
 - Does not write tests; hands off testing to `test-implementor`
 
@@ -31,6 +32,7 @@ Use for:
 Core behavior:
 - Performs high-signal review only (no minor nit blocks)
 - Returns APPROVED, APPROVED_WITH_MINOR_NOTES, or CHANGES_REQUIRED
+- Verifies boundary discipline across data layer, state layer, and presentation layer
 - Hands blocking issues back to `code-implementor`
 - For minor notes only, asks user whether to fix or skip
 - Does not write tests; gates transition to `test-implementor`

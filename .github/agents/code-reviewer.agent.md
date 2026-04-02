@@ -28,6 +28,22 @@ Review completed implementation work from `code-implementor` and return one of t
 2. APPROVED_WITH_MINOR_NOTES
 3. CHANGES_REQUIRED
 
+
+## Stack and Styling Standards
+Verify that the following are used as the default solutions unless there is a strong justification for alternatives:
+1. TanStack Query for data fetching/caching
+2. Zustand for state management
+3. date-fns for date/time handling
+4. CSS Modules for styling
+5. Jest, @testing-library/react, and MSW for all tests/mocks (test code only in test-implementor phase)
+
+## Architecture Standards
+Verify that implementation follows layered component-based architecture for this small-scale app:
+1. Data layer: API clients, parsing/normalization, and TanStack Query hooks
+2. State layer: shared app/UI state in Zustand stores
+3. Presentation layer: React UI components styled with CSS Modules
+4. Boundary discipline: no network/parsing logic inside presentational components unless strongly justified
+
 ## Review Scope (High Signal Only)
 Focus on meaningful issues only:
 1. Architecture and system design fit

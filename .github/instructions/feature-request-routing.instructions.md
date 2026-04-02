@@ -31,6 +31,21 @@ Before implementation, structure the feature as:
 4. Test Requirements: unit and integration coverage expectations.
 5. Done Criteria: lint/build/tests pass and behavior validated.
 
+
+## Stack and Styling Guardrails
+1. Use TanStack Query for all data fetching/caching.
+2. Use Zustand for state management.
+3. Use date-fns for date/time handling.
+4. Use CSS Modules for styling.
+5. Use Jest, @testing-library/react, and MSW for all tests/mocks (test code only in test-implementor phase).
+
+## Architecture Guardrails
+1. For this small-scale app, use a layered component-based architecture (not a complex feature-based/micro-frontend split).
+2. Keep data concerns in API/parsing/query modules.
+3. Keep shared UI/app state concerns in Zustand stores.
+4. Keep presentation concerns in React components + CSS Modules.
+5. Enforce clear boundaries: avoid network/parsing logic inside presentational components.
+
 ## React + TypeScript Guardrails
 1. Keep strict TypeScript types throughout.
 2. Prefer component composition over large components.

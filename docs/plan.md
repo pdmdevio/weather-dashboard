@@ -1,10 +1,10 @@
 ## Plan: Weather Dashboard Assignment MVP
 
-Build a React + TypeScript weather dashboard with robust parsing, graceful error handling, and deterministic test coverage (unit + integration with mocks), then package all course artifacts (CI, demo, report, AI decision log, and Copilot instructions). The recommended approach uses a real weather API during local development and MSW-powered mocked responses in tests and CI to eliminate flakiness.
+Build a React + TypeScript weather dashboard with robust parsing, graceful error handling, and deterministic test coverage (unit + integration with mocks), then package all course artifacts (CI, demo, report, AI decision log, and Copilot instructions). The recommended architecture is layered component-based (data, state, presentation) with a real weather API during local development and MSW-powered mocked responses in tests and CI to eliminate flakiness.
 
 **Steps**
 1. Phase 1 - Foundation and Architecture (Day 1)
-2. Define architecture and data contracts before UI work.
+2. Define a layered component-based architecture and data contracts before UI work.
 3. Create weather domain models (current weather, daily forecast, normalized app model) and runtime-safe parsers that tolerate missing/invalid fields.
 4. Add API client layer with explicit error types (network, 4xx/5xx, parse error) and response mapping.
 5. Decide local storage schema for favorites (city id/name, dedupe key, max list length) and validation rules.
@@ -16,7 +16,7 @@ Build a React + TypeScript weather dashboard with robust parsing, graceful error
 11. Add graceful failure UX: invalid city, malformed payload, server failure, and retry path.
 12. Add accessibility and UX polish (keyboard-submit, clear labels, readable status messages).
 13. Phase 3 - Test Scaffold with Mocked Backends (Day 3-4, parallel with late UI polish)
-14. Install and configure test stack (Vitest + React Testing Library + MSW + jsdom).
+14. Install and configure test stack (Jest + React Testing Library + MSW + jsdom).
 15. Build MSW handlers for weather success, missing fields, malformed payload, and server error variants.
 16. Write unit tests for parsing utility (happy path, missing optional fields, missing required fields, type mismatch, unexpected nesting).
 17. Write integration tests for user flows with mocked responses: search success, forecast render, favorites persistence, and graceful failure states.

@@ -2,6 +2,38 @@
 
 React + TypeScript weather dashboard project scaffold.
 
+## Tech Stack
+
+- React 19
+- TypeScript 5
+- TanStack Query (react-query)
+- Zustand (state management)
+- date-fns (date utilities)
+- MSW (Mock Service Worker for API mocking)
+- Jest + Testing Library (unit/integration tests)
+- Vite (build tool)
+- ESLint (linting)
+
+### Styling
+
+- Simple CSS Modules (no CSS-in-JS, no frameworks)
+
+## Architecture Approach
+
+For this small-scale weather dashboard, use a layered component-based architecture rather than a complex feature-based split.
+
+Layer responsibilities:
+- Data layer: API client + runtime-safe parsing + TanStack Query hooks
+- State layer: global UI/app state in Zustand (favorites, selected city, UI toggles)
+- Presentation layer: React components styled with CSS Modules
+
+Separation-of-concerns rules:
+- Keep network and parsing logic out of UI components.
+- Keep cross-page/shared UI state in Zustand; keep local component state local.
+- Keep presentational components focused on rendering and interactions.
+- Use adapters/selectors to map query/store data into view-friendly props.
+
+
 ## AI Workflow
 
 This repository includes a custom feature-implementation workflow for GitHub Copilot.

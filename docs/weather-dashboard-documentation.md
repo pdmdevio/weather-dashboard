@@ -27,6 +27,15 @@ The project must include:
 - Backend deployment
 
 ## Architecture Strategy
+For this small-scale weather dashboard, use a layered component-based architecture with explicit separation of concerns.
+
+Layers:
+- Data layer: API clients, runtime-safe parsers/normalizers, and TanStack Query hooks.
+- State layer: shared UI/app state in Zustand stores.
+- Presentation layer: React components styled with CSS Modules.
+
+Do not over-engineer with complex feature-based or micro-frontend style folder structures for this scope.
+
 Use a real weather API for local development and MSW-mocked responses for tests and CI.
 
 ### Why this approach
@@ -51,7 +60,7 @@ Use a real weather API for local development and MSW-mocked responses for tests 
 - Add graceful failure UX with retry.
 
 ### Day 3-4: Test Scaffold and Coverage
-- Configure Vitest, React Testing Library, jsdom, and MSW.
+- Configure Jest, React Testing Library, jsdom, and MSW.
 - Create mock handlers for:
   - Happy path response
   - Missing fields
