@@ -1,19 +1,7 @@
 import { parseWeatherResponse, WeatherParseError } from '../parsing/parseWeatherResponse'
 import type { WeatherSnapshot } from '../types'
-
-export type WeatherApiErrorCode = 'CONFIG' | 'NETWORK' | 'HTTP' | 'PARSE'
-
-export class WeatherApiError extends Error {
-  readonly code: WeatherApiErrorCode
-  readonly status: number | null
-
-  constructor(code: WeatherApiErrorCode, message: string, status: number | null = null) {
-    super(message)
-    this.name = 'WeatherApiError'
-    this.code = code
-    this.status = status
-  }
-}
+import { getRuntimeEnv } from '../../../app/config/runtimeEnv'
+import { WeatherApiError } from './weatherErrors'
 
 interface WeatherRequest {
   city: string
@@ -79,9 +67,12 @@ function createDefaultWeatherApiClient(): WeatherApiClient {
 }
 
 function resolveRequestUrl(request: WeatherRequest): string {
-  const configuredTemplate = import.meta.env.VITE_WEATHER_API_URL_TEMPLATE as string | undefined
+  const runtimeEnv = getRuntimeEnv()
+  const configuredTemplate =
+    runtimeEnv.VITE_WEATHER_API_URL_TEMPLATE ??
+    process.env.VITE_WEATHER_API_URL_TEMPLATE
   const template = configuredTemplate?.trim() || DEFAULT_WEATHER_API_URL_TEMPLATE
-  const apiKey = import.meta.env.VITE_WEATHER_API_KEY as string | undefined
+  const apiKey = runtimeEnv.VITE_WEATHER_API_KEY ?? process.env.VITE_WEATHER_API_KEY
 
   if (template.includes('{apiKey}') && !apiKey) {
     throw new WeatherApiError(

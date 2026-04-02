@@ -126,3 +126,9 @@ Lint:
 ```bash
 npm run lint
 ```
+
+Test:
+
+```bash
+npm run test
+```

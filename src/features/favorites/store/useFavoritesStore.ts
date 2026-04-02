@@ -78,6 +78,18 @@ export const useFavoritesStore = create<FavoritesStoreState>((set, get) => ({
   },
 }))
 
+export function resetFavoritesStoreForTests(): void {
+  useFavoritesStore.setState({
+    favorites: [],
+    selectedCityQuery: '',
+  })
+
+  persistState({
+    favorites: [],
+    selectedCityQuery: '',
+  })
+}
+
 function loadPersistedState(): PersistedFavoritesState {
   if (typeof window === 'undefined') {
     return {

@@ -1,6 +1,7 @@
 import { useQuery, type UseQueryOptions } from '@tanstack/react-query'
 
-import { getWeatherSnapshotByCity, WeatherApiError } from '../api/weatherClient'
+import { getWeatherSnapshotByCity } from '../api/weatherClient'
+import { WeatherApiError } from '../api/weatherErrors'
 import type { WeatherSnapshot } from '../types'
 
 export type WeatherSnapshotQueryKey = readonly ['weather', 'snapshot', string]

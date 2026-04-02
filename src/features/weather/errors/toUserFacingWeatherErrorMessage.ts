@@ -1,4 +1,4 @@
-import { WeatherApiError } from '../api/weatherClient'
+import { WeatherApiError } from '../api/weatherErrors'
 
 export function toUserFacingWeatherErrorMessage(error: unknown): string {
   if (!(error instanceof WeatherApiError)) {
