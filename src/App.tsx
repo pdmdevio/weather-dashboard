@@ -3,6 +3,7 @@ import { useState } from 'react'
 import styles from './App.module.css'
 import { CitySearchForm } from './features/weather/components/CitySearchForm'
 import { CurrentWeatherCard } from './features/weather/components/CurrentWeatherCard'
+import { ThreeDayForecast } from './features/weather/components/ThreeDayForecast'
 import { useWeatherSnapshotQuery } from './features/weather/query/useWeatherSnapshotQuery'
 
 export function App() {
@@ -21,7 +22,7 @@ export function App() {
       <section className={styles.panel}>
         <header className={styles.header}>
           <h1 className={styles.title}>Weather Dashboard</h1>
-          <p className={styles.subtitle}>Search by city to view current weather conditions.</p>
+          <p className={styles.subtitle}>Search by city to view current weather and 3-day forecast.</p>
         </header>
 
         <CitySearchForm defaultCity={city} onSubmit={handleSearch} isLoading={weatherQuery.isLoading || weatherQuery.isFetching} />
@@ -29,7 +30,7 @@ export function App() {
         <section className={styles.resultArea} aria-live="polite">
           {!hasAttemptedSearch && <p className={styles.hint}>Enter a city and press search to load weather data.</p>}
 
-          {hasAttemptedSearch && weatherQuery.isLoading && <p className={styles.hint}>Loading current weather...</p>}
+          {hasAttemptedSearch && weatherQuery.isLoading && <p className={styles.hint}>Loading weather data...</p>}
 
           {hasAttemptedSearch && weatherQuery.isError && (
             <p className={styles.error} role="alert">
@@ -38,10 +39,15 @@ export function App() {
           )}
 
           {hasAttemptedSearch && !weatherQuery.isLoading && !weatherQuery.isError && !weatherQuery.data && (
-            <p className={styles.hint}>No weather data available for that city yet.</p>
+            <p className={styles.hint}>No weather and forecast data available for that city yet.</p>
           )}
 
-          {weatherQuery.data && <CurrentWeatherCard snapshot={weatherQuery.data} />}
+          {weatherQuery.data && (
+            <>
+              <CurrentWeatherCard snapshot={weatherQuery.data} />
+              <ThreeDayForecast snapshot={weatherQuery.data} />
+            </>
+          )}
         </section>
       </section>
     </main>

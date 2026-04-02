@@ -1,0 +1,64 @@
+.section {
+  margin-top: 1rem;
+}
+
+.title {
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.card {
+  border: 1px solid #d7e2f1;
+  background: #ffffff;
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+}
+
+.dayLabel {
+  margin: 0;
+  color: #41516a;
+  font-size: 0.9rem;
+}
+
+.temperatureRange {
+  margin: 0.35rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.maxTemp {
+  color: #1f2a37;
+}
+
+.separator {
+  margin: 0 0.35rem;
+  color: #6c7d96;
+}
+
+.minTemp {
+  color: #3a4f70;
+}
+
+.condition {
+  margin: 0.35rem 0 0;
+  color: #1f2a37;
+  font-size: 0.95rem;
+}
+
+.precipitation {
+  margin: 0.35rem 0 0;
+  color: #495d79;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
