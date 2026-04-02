@@ -81,6 +81,27 @@ Policy:
 
 ## Local Development
 
+### Weather API Configuration
+
+US-02 uses a provider-agnostic API URL template so provider choice can be decided later.
+
+1. Copy `.env.example` to `.env`.
+2. Set `VITE_WEATHER_API_URL_TEMPLATE` using placeholders: `{city}`, `{days}`, `{apiKey}`.
+3. Set `VITE_WEATHER_API_KEY` only if your template includes `{apiKey}`.
+
+Example template with key:
+
+```bash
+VITE_WEATHER_API_URL_TEMPLATE=https://api.example.com/weather?city={city}&days={days}&key={apiKey}
+VITE_WEATHER_API_KEY=your_key_here
+```
+
+Example template without key:
+
+```bash
+VITE_WEATHER_API_URL_TEMPLATE=https://api.example.com/weather?city={city}&days={days}
+```
+
 Install dependencies:
 
 ```bash
