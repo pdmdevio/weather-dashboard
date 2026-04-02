@@ -49,9 +49,10 @@ Before implementation, structure the feature as:
 ## React + TypeScript Guardrails
 1. Keep strict TypeScript types throughout.
 2. Prefer component composition over large components.
-3. Implement loading, empty, success, and error states.
-4. Use runtime-safe parsing for external API data.
-5. Keep tests deterministic with mocked network calls.
+3. Use functional components only (no class components).
+4. Implement loading, empty, success, and error states.
+5. Use runtime-safe parsing for external API data.
+6. Keep tests deterministic with mocked network calls.
 
 ## Response Template
 When presenting a plan or result for a feature, use this structure:

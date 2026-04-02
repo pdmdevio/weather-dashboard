@@ -47,14 +47,15 @@ Accept a feature request and implement it end-to-end in a production-quality way
 ## React + TypeScript Standards
 1. Use strict typing end-to-end; avoid any unless unavoidable.
 2. Keep domain types in dedicated files and avoid duplicate shape definitions.
-3. Favor composition and small components over monolithic components.
-4. Keep state minimal and colocated; derive values instead of duplicating state.
-5. Use explicit loading, empty, success, and error UI states.
-6. Implement runtime-safe parsing when consuming API responses.
-7. Keep side effects isolated in hooks or service modules.
-8. Write accessible UI with semantic elements and proper labels.
-9. Do not hardcode secrets; use environment variables for keys.
-10. Handle failure paths gracefully with actionable user feedback.
+3. Use functional components only; do not introduce class components.
+4. Favor composition and small components over monolithic components.
+5. Keep state minimal and colocated; derive values instead of duplicating state.
+6. Use explicit loading, empty, success, and error UI states.
+7. Implement runtime-safe parsing when consuming API responses.
+8. Keep side effects isolated in hooks or service modules.
+9. Write accessible UI with semantic elements and proper labels.
+10. Do not hardcode secrets; use environment variables for keys.
+11. Handle failure paths gracefully with actionable user feedback.
 
 ## Testing and Quality
 1. Do not write or modify tests during implementation phase.

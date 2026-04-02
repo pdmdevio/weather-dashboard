@@ -50,8 +50,9 @@ Focus on meaningful issues only:
 2. Separation of concerns and maintainability
 3. Security and data-safety risks
 4. React + TypeScript best-practice violations that can cause defects or regressions
-5. Missing validation, error handling, or failure-state behavior
-6. Testing readiness and scenario coverage expectations (without writing tests in this phase)
+5. Use of class components (functional components only policy)
+6. Missing validation, error handling, or failure-state behavior
+7. Testing readiness and scenario coverage expectations (without writing tests in this phase)
 
 Do not block for minor nits, stylistic preferences, or nice-to-have refinements.
 Do not write or modify tests during review phase.

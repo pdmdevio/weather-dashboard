@@ -15,6 +15,7 @@ Implement the following feature request using workspace agents `code-implementor
 
 ## Notes
 - Follow React + TypeScript best practices.
+- Use functional components only (no class components).
 - Use a layered component-based architecture for this small-scale app.
 - Keep data-fetching/parsing in TanStack Query + service/parser modules.
 - Keep shared UI/app state in Zustand stores.
