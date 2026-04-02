@@ -132,3 +132,21 @@ Test:
 ```bash
 npm run test
 ```
+
+## CI Quality Gates
+
+Workflow file: `.github/workflows/ci.yml`
+
+Trigger rules:
+- Runs on all pull requests.
+- Runs on pushes to `main`.
+
+Checks executed in order:
+1. `npm ci`
+2. `npm run lint`
+3. `npm run build`
+4. `npm run test -- --ci`
+
+Notes:
+- Tests are mock-driven (MSW) and deterministic.
+- Any failed step blocks CI and surfaces actionable logs per step.
