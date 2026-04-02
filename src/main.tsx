@@ -1,12 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
+import { App } from './App'
 import { QueryProvider } from './app/providers/QueryProvider'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryProvider>
-      <div>app</div>
+      <App />
     </QueryProvider>
   </StrictMode>,
 )

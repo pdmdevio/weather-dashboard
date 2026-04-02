@@ -25,6 +25,7 @@ interface WeatherApiClient {
 }
 
 const DEFAULT_FORECAST_DAYS = 3
+const DEFAULT_WEATHER_API_URL_TEMPLATE = 'https://wttr.in/{city}?format=j1'
 
 export async function getWeatherSnapshotByCity(city: string): Promise<WeatherSnapshot> {
   const normalizedCity = normalizeCity(city)
@@ -78,15 +79,9 @@ function createDefaultWeatherApiClient(): WeatherApiClient {
 }
 
 function resolveRequestUrl(request: WeatherRequest): string {
-  const template = import.meta.env.VITE_WEATHER_API_URL_TEMPLATE as string | undefined
+  const configuredTemplate = import.meta.env.VITE_WEATHER_API_URL_TEMPLATE as string | undefined
+  const template = configuredTemplate?.trim() || DEFAULT_WEATHER_API_URL_TEMPLATE
   const apiKey = import.meta.env.VITE_WEATHER_API_KEY as string | undefined
-
-  if (!template) {
-    throw new WeatherApiError(
-      'CONFIG',
-      'Missing VITE_WEATHER_API_URL_TEMPLATE. Define a provider URL template in your .env file.',
-    )
-  }
 
   if (template.includes('{apiKey}') && !apiKey) {
     throw new WeatherApiError(

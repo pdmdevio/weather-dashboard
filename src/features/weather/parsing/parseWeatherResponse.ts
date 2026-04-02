@@ -62,22 +62,27 @@ export const normalizeWeatherResponse = parseWeatherResponse
 
 function parseLocation(payload: AnyRecord, fallbackQuery: string | undefined) {
   const location = asRecord(payload.location)
+  const nearestArea = firstRecord(firstArray(payload.nearest_area)[0])
+  const nearestAreaName = firstStringInRecordArray(nearestArea?.areaName, 'value')
+  const nearestCountry = firstStringInRecordArray(nearestArea?.country, 'value')
   const query = toStringValue(fallbackQuery) ?? toStringValue(location?.name) ?? toStringValue(payload.name) ?? 'Unknown location'
 
   return {
     query,
-    name: toStringValue(location?.name) ?? toStringValue(payload.name) ?? query,
-    country: toStringValue(location?.country) ?? null,
+    name: toStringValue(location?.name) ?? toStringValue(payload.name) ?? nearestAreaName ?? query,
+    country: toStringValue(location?.country) ?? nearestCountry,
   }
 }
 
 function parseCurrent(payload: AnyRecord, issues: ParseIssue[]): CurrentWeather {
-  const current = firstRecord(payload.current, payload.current_weather)
+  const currentFromArray = firstRecord(firstArray(payload.current_condition)[0])
+  const current = firstRecord(payload.current, payload.current_weather, currentFromArray)
 
   const temperatureC =
     toFiniteNumber(current?.temp_c) ??
     toFiniteNumber(current?.temperature) ??
-    toFiniteNumber(current?.temp)
+    toFiniteNumber(current?.temp) ??
+    toFiniteNumber(current?.temp_C)
 
   if (temperatureC === null) {
     issues.push({
@@ -91,7 +96,8 @@ function parseCurrent(payload: AnyRecord, issues: ParseIssue[]): CurrentWeather 
     toDate(current?.last_updated) ??
     toDateFromUnixSeconds(current?.last_updated_epoch) ??
     toDate(current?.time) ??
-    toDate(current?.observed_at)
+    toDate(current?.observed_at) ??
+    toDate(current?.localObsDateTime)
 
   if (observedAt === null) {
     issues.push({
@@ -106,8 +112,12 @@ function parseCurrent(payload: AnyRecord, issues: ParseIssue[]): CurrentWeather 
     temperatureC: temperatureC ?? 0,
     feelsLikeC: toFiniteNumber(current?.feelslike_c),
     humidityPct: toFiniteNumber(current?.humidity),
-    windSpeedKph: toFiniteNumber(current?.wind_kph) ?? toFiniteNumber(current?.windspeed) ?? toFiniteNumber(current?.wind_speed),
-    condition: toStringValue(asRecord(current?.condition)?.text),
+    windSpeedKph:
+      toFiniteNumber(current?.wind_kph) ??
+      toFiniteNumber(current?.windspeed) ??
+      toFiniteNumber(current?.wind_speed) ??
+      toFiniteNumber(current?.windspeedKmph),
+    condition: toStringValue(asRecord(current?.condition)?.text) ?? firstStringInRecordArray(current?.weatherDesc, 'value'),
     iconCode: toStringValue(asRecord(current?.condition)?.icon),
   }
 }
@@ -134,7 +144,7 @@ function parseForecast(payload: AnyRecord, issues: ParseIssue[]): ForecastDay[] 
 
 function parseObjectArrayForecast(payload: AnyRecord): ForecastDay[] {
   const forecastRoot = asRecord(payload.forecast)
-  const forecastDays = firstArray(forecastRoot?.forecastday, forecastRoot?.days)
+  const forecastDays = firstArray(forecastRoot?.forecastday, forecastRoot?.days, payload.weather)
 
   return forecastDays
     .map((item) => parseObjectArrayForecastEntry(item))
@@ -144,10 +154,19 @@ function parseObjectArrayForecast(payload: AnyRecord): ForecastDay[] {
 function parseObjectArrayForecastEntry(entry: unknown): ForecastDay | null {
   const record = asRecord(entry)
   const day = firstRecord(record?.day, record)
+  const hourly = firstRecord(firstArray(record?.hourly)[0])
 
   const date = toDate(record?.date) ?? toDate(day?.date)
-  const minTempC = toFiniteNumber(day?.mintemp_c) ?? toFiniteNumber(day?.min_temp_c) ?? toFiniteNumber(day?.minTempC)
-  const maxTempC = toFiniteNumber(day?.maxtemp_c) ?? toFiniteNumber(day?.max_temp_c) ?? toFiniteNumber(day?.maxTempC)
+  const minTempC =
+    toFiniteNumber(day?.mintemp_c) ??
+    toFiniteNumber(day?.min_temp_c) ??
+    toFiniteNumber(day?.minTempC) ??
+    toFiniteNumber(day?.mintempC)
+  const maxTempC =
+    toFiniteNumber(day?.maxtemp_c) ??
+    toFiniteNumber(day?.max_temp_c) ??
+    toFiniteNumber(day?.maxTempC) ??
+    toFiniteNumber(day?.maxtempC)
 
   if (date === null || minTempC === null || maxTempC === null) {
     return null
@@ -157,11 +176,15 @@ function parseObjectArrayForecastEntry(entry: unknown): ForecastDay | null {
     date,
     minTempC,
     maxTempC,
-    condition: toStringValue(asRecord(day?.condition)?.text) ?? toStringValue(day?.condition),
+    condition:
+      toStringValue(asRecord(day?.condition)?.text) ??
+      toStringValue(day?.condition) ??
+      firstStringInRecordArray(hourly?.weatherDesc, 'value'),
     precipitationChancePct:
       toFiniteNumber(day?.daily_chance_of_rain) ??
       toFiniteNumber(day?.precipitationChancePct) ??
-      toFiniteNumber(day?.precipitation_probability),
+      toFiniteNumber(day?.precipitation_probability) ??
+      toFiniteNumber(hourly?.chanceofrain),
   }
 }
 
@@ -232,6 +255,11 @@ function firstArray(...values: unknown[]): unknown[] {
   }
 
   return []
+}
+
+function firstStringInRecordArray(value: unknown, key: string): string | null {
+  const first = firstRecord(firstArray(value)[0])
+  return toStringValue(first?.[key])
 }
 
 function isRecord(value: unknown): value is AnyRecord {

@@ -84,6 +84,7 @@ Policy:
 ### Weather API Configuration
 
 US-02 uses a provider-agnostic API URL template so provider choice can be decided later.
+If no template is configured, the app falls back to a free public endpoint for development convenience.
 
 1. Copy `.env.example` to `.env`.
 2. Set `VITE_WEATHER_API_URL_TEMPLATE` using placeholders: `{city}`, `{days}`, `{apiKey}`.

@@ -1,0 +1,56 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.inputRow {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #9ab0cf;
+  border-radius: 0.6rem;
+  padding: 0.7rem 0.8rem;
+  font-size: 1rem;
+}
+
+.input:focus {
+  outline: 2px solid #6d8dc2;
+  outline-offset: 1px;
+}
+
+.button {
+  border: none;
+  border-radius: 0.6rem;
+  background: #1f4e8c;
+  color: #fff;
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.validation {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .inputRow {
+    flex-direction: column;
+  }
+}

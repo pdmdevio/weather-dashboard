@@ -1,0 +1,57 @@
+.card {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 0.9rem;
+  border: 1px solid #c7d4e8;
+  background: #f8fbff;
+}
+
+.header {
+  margin-bottom: 0.75rem;
+}
+
+.city {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.meta {
+  margin: 0.25rem 0 0;
+  color: #42526b;
+  font-size: 0.9rem;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.metric {
+  background: #ffffff;
+  border-radius: 0.6rem;
+  padding: 0.65rem;
+  border: 1px solid #dde6f2;
+}
+
+.label {
+  display: block;
+  color: #42526b;
+  font-size: 0.85rem;
+  margin-bottom: 0.15rem;
+}
+
+.value {
+  font-size: 1.05rem;
+}
+
+.condition {
+  margin: 0.8rem 0 0;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+}
